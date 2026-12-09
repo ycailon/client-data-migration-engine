@@ -6,7 +6,7 @@ A configurable data-migration pipeline that turns inconsistent customer exports 
 
 **Business use case:** Onboard customer data from different spreadsheets or legacy systems without rebuilding a one-off script for every source.
 
-**What a reviewer can verify:** [Synthetic input](examples/demo_source.csv) · [Sample migration summary](examples/demo_summary.json) · [Client-facing case study](docs/case-study.md) · [Automated tests](tests/) 
+**What a reviewer can verify:** [Before-and-after walkthrough](docs/demo-walkthrough.md) · [Synthetic input](examples/demo_source.csv) · [Sample migration summary](examples/demo_summary.json) · [Client-facing case study](docs/case-study.md) · [Automated tests](tests/)
 
 ![Synthetic data migration result: four input rows, two valid, one rejected, one duplicate](docs/assets/migration-results.svg)
 
