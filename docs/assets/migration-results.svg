@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 920 284" width="920" height="284" data-source-rows="4" data-valid-rows="2" data-rejected-rows="1" data-duplicate-rows="1">
+  <title id="title">Synthetic migration demo: four input records processed</title>
+  <desc id="desc">Two valid records, one rejected record and one duplicate record. Counts are from a four-row synthetic sample, not a real client migration.</desc>
+  <rect width="920" height="284" rx="20" fill="#0b1926"/>
+  <text x="34" y="48" fill="#ffffff" font-family="Arial, sans-serif" font-size="25" font-weight="700">Migration outcomes</text>
+  <text x="34" y="78" fill="#b7cdd5" font-family="Arial, sans-serif" font-size="14">Reproducible four-row synthetic CSV demo</text>
+  <rect x="30" y="104" width="198" height="123" rx="12" fill="#193243"/>
+  <rect x="250" y="104" width="198" height="123" rx="12" fill="#163c3a"/>
+  <rect x="470" y="104" width="198" height="123" rx="12" fill="#473536"/>
+  <rect x="690" y="104" width="198" height="123" rx="12" fill="#433b28"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="129" y="165" fill="#ffffff" font-size="43" font-weight="700">4</text>
+    <text x="349" y="165" fill="#a8f1cf" font-size="43" font-weight="700">2</text>
+    <text x="569" y="165" fill="#ffd1ce" font-size="43" font-weight="700">1</text>
+    <text x="789" y="165" fill="#ffe6ae" font-size="43" font-weight="700">1</text>
+    <text x="129" y="199" fill="#d7e5e9" font-size="17">Source</text>
+    <text x="349" y="199" fill="#d7e5e9" font-size="17">Valid</text>
+    <text x="569" y="199" fill="#d7e5e9" font-size="17">Rejected</text>
+    <text x="789" y="199" fill="#d7e5e9" font-size="17">Duplicate</text>
+  </g>
+  <text x="34" y="258" fill="#92aab3" font-family="Arial, sans-serif" font-size="13">Illustrative only · All names, emails and phone numbers are fictional</text>
+</svg>

@@ -1,0 +1,5 @@
+Customer ID,First Name,Last Name,DOB,Mobile,Email Address
+CUST-001, juan ,de la cruz,1990-05-12,09171234567,JUAN@EXAMPLE.COM
+CUST-002,,Santos,1991-04-15,09181234567,maria@example.com
+CUST-003,John,Duplicate,1990-05-12,09991234567,juan@example.com
+CUST-004, Ana ,Reyes,1995-02-20,09191234567,ANA@EXAMPLE.COM
