@@ -1,5 +1,17 @@
 # Client Data Migration Engine
 
+**Python ETL · CSV/Excel migration · data quality · duplicate detection · PostgreSQL**
+
+A configurable data-migration pipeline that turns inconsistent customer exports into validated, standardized records. Instead of silently dropping problem rows, it produces separate clean, rejected, and duplicate datasets plus a reconciliation summary.
+
+**Business use case:** Onboard customer data from different spreadsheets or legacy systems without rebuilding a one-off script for every source.
+
+**What a reviewer can verify:** [Synthetic input](examples/demo_source.csv) · [Sample migration summary](examples/demo_summary.json) · [Client-facing case study](docs/case-study.md) · [Automated tests](tests/) 
+
+![Synthetic data migration result: four input rows, two valid, one rejected, one duplicate](docs/assets/migration-results.svg)
+
+> **Portfolio disclosure:** This is an independent demonstration with synthetic personal data. The four-row illustration is a test fixture, not an actual client result, benchmark, or production migration.
+
 A configurable migration tool for client data that arrives in different CSV or Excel formats.
 
 I created this project around a problem that I keep seeing in actual data work: the destination format is usually clear, but the source files are not. One client can send `First Name`, another can send `fname`, another can put the full name in one column, and date, phone, email and address formats can all be different.
@@ -79,7 +91,7 @@ If another client uses a different layout, I can normally add another config ins
 - optional PostgreSQL load
 - synthetic sample-data generator
 - unit and integration tests
-- GitHub Actions CI
+- GitHub Actions CI (Python 3.11 and 3.12, tests, lint and demo verification)
 - Docker Compose PostgreSQL for local testing
 
 ## Canonical customer schema
@@ -140,6 +152,25 @@ client-data-migration-engine/
 `-- pyproject.toml
 ```
 
+## Reproduce the published synthetic example
+
+The committed [four-row CSV](examples/demo_source.csv) deliberately includes one missing first name and one duplicate email. After installing the project (see below), run:
+
+```bash
+python scripts/build_portfolio_demo.py --verify
+```
+
+This runs the real migration engine and verifies its counts against the committed [demo summary](examples/demo_summary.json). Generated output files appear in `output/portfolio_demo/` and are ignored by Git.
+
+| Outcome | Rows | Explanation |
+| --- | ---: | --- |
+| Source | 4 | All synthetic input records |
+| Valid | 2 | Normalized, validated, nonduplicate records |
+| Rejected | 1 | Missing required first name |
+| Duplicate | 1 | Same normalized email as an earlier valid record |
+
+The values above describe **only this controlled fixture**, not a customer deployment or large-dataset performance benchmark. The additional [case study](docs/case-study.md) explains the business workflow, limitations and a possible paid consulting scope.
+
 ## Sample data
 
 I am not using any client data in this repository.
@@ -176,7 +207,7 @@ The point is to make the sample closer to the kind of files that need migration,
 Python 3.11+ is recommended.
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/ycailon/client-data-migration-engine.git
 cd client-data-migration-engine
 
 python -m venv .venv

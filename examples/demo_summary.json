@@ -1,0 +1,8 @@
+{
+  "dataset": "synthetic",
+  "source_rows": 4,
+  "valid_rows": 2,
+  "rejected_rows": 1,
+  "duplicate_rows": 1,
+  "loaded_to_database": 0
+}
