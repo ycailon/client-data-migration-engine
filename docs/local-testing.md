@@ -1,6 +1,6 @@
-# Local validation (no GitHub Actions or payment method)
+# Local validation
 
-This project uses **local testing only**. GitHub Actions has been removed from the portfolio branch; no hosted runner or credit card is needed.
+This project uses **local testing only**.
 
 ## Requirements
 
