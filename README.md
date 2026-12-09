@@ -91,7 +91,7 @@ If another client uses a different layout, I can normally add another config ins
 - optional PostgreSQL load
 - synthetic sample-data generator
 - unit and integration tests
-- GitHub Actions CI (Python 3.11 and 3.12, tests, lint and demo verification)
+- locally verifiable tests and synthetic demonstration (no hosted CI or payment method required)
 - Docker Compose PostgreSQL for local testing
 
 ## Canonical customer schema
@@ -326,13 +326,19 @@ The current rules include:
 
 Rejected rows keep the original row number and rejection reason so they can be checked and corrected.
 
-## Testing
+## Testing and verification (locally, no GitHub Actions)
 
-Run:
+Install the project and its development dependencies in a virtual environment as shown above, then run:
 
 ```bash
-pytest
+python -m pytest -q
+python -m ruff check src tests scripts
+python scripts/build_portfolio_demo.py --verify
 ```
+
+These commands check the regression suite, static lint rules, and the committed synthetic demo's reconciliation totals and infographic metadata. **GitHub Actions is not used**: the work can be verified without any GitHub billing setup.
+
+See [Local testing guide](docs/local-testing.md) for PowerShell examples, expected results, and known test limits.
 
 The tests cover the parts that I consider easier to break during migration work:
 

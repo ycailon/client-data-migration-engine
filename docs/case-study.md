@@ -58,7 +58,7 @@ The reproducibility script runs the actual engine, writes output to `output/port
 - **Controlled duplicates:** duplicates are separated for business review instead of silently deleted.
 - **Traceable batch summary:** valid + rejected + duplicate counts reconcile to source rows in the supplied demonstration.
 - **Optional database load:** accepted records can be appended to PostgreSQL after review.
-- **Offline testability:** unit tests and CI run without a live client system.
+- **Offline testability:** unit tests and a reproducible demonstration run locally without a live client system or hosted CI.
 
 ## Important production boundaries
 
